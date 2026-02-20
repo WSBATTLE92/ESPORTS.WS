@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WS BATTLE | OFFICIAL REGISTRATION</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap');
+        
+        body {
+            background: #020205;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            background-image: radial-gradient(circle at 50% 10%, #2a0505 0%, #020205 100%);
+            min-height: 100vh;
+        }
+
+        .font-special { font-family: 'Orbitron', sans-serif; }
+
+        .glass-box {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #ff003c;
+        }
+
+        .input-elite {
+            background: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+            transition: 0.3s;
+        }
+
+        .input-elite:focus {
+            border-color: #ff003c !important;
+            box-shadow: 0 0 15px rgba(255, 0, 60, 0.3);
+        }
+
+        .payment-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            transition: all 0.2s;
+        }
+
+        .payment-pill:active {
+            transform: scale(0.95);
+            background: rgba(255, 0, 60, 0.1);
+            border-color: #ff003c;
+        }
+
+        .btn-submit {
+            background: linear-gradient(90deg, #ff003c, #ff5e00);
+            box-shadow: 0 8px 30px rgba(255, 0, 60, 0.4);
+        }
+
+        #toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff003c;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 12px;
+            display: none;
+            z-index: 9999;
+            box-shadow: 0 0 20px rgba(255, 0, 60, 0.5);
+        }
+
+        .logo-glow {
+            filter: drop-shadow(0 0 15px rgba(255, 0, 60, 0.5));
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body class="p-4 flex flex-col items-center">
+
+    <div id="toast" class="uppercase italic tracking-widest">Number Copied!</div>
+
+    <!-- Top Logo Section -->
+    <div class="mt-8 mb-8 text-center">
+        <img src="https://i.ibb.co/tpSmVB1g/Gemini-Generated-Image-nv7q5mnv7q5mnv7q.png" class="w-32 h-32 mx-auto rounded-3xl border-2 border-red-600 logo-glow shadow-2xl">
+        <h1 class="text-5xl font-special font-black italic tracking-tighter uppercase mt-4">WS <span class="text-red-600">BATTLE</span></h1>
+        <p class="text-[10px] font-bold text-gray-500 uppercase tracking-[0.5em]">Official Tournament Portal</p>
+    </div>
+
+    <!-- Main Registration Form -->
+    <div class="w-full max-w-xl">
+        <div class="glass-box p-6 md:p-10 rounded-[2.5rem] shadow-2xl relative overflow-hidden">
+            
+            <form id="battleForm" class="space-y-6">
+                
+                <!-- Team Info -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-red-500 uppercase ml-1 italic">Team Name</label>
+                        <input type="text" id="tName" class="input-elite w-full p-4 rounded-xl font-bold uppercase" placeholder="Team Name" required>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-[10px] font-black text-red-500 uppercase ml-1 italic">Leader WA</label>
+                        <input type="tel" id="lWA" class="input-elite w-full p-4 rounded-xl font-bold" placeholder="WhatsApp Number" required>
+                    </div>
+                </div>
+
+                <!-- Squad UIDs -->
+                <div class="space-y-3">
+                    <label class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] ml-1">Squad Players UID (P1-P4)</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <input type="text" id="p1" class="input-elite p-4 rounded-xl font-bold border-l-4 border-l-red-600" placeholder="P1 (Leader) UID" required>
+                        <input type="text" id="p2" class="input-elite p-4 rounded-xl font-bold" placeholder="P2 UID/Name" required>
+                        <input type="text" id="p3" class="input-elite p-4 rounded-xl font-bold" placeholder="P3 UID/Name" required>
+                        <input type="text" id="p4" class="input-elite p-4 rounded-xl font-bold" placeholder="P4 UID/Name" required>
+                    </div>
+                </div>
+
+                <!-- User Account Details -->
+                <div class="space-y-1">
+                    <label class="text-[10px] font-black text-red-500 uppercase ml-1 italic">Paid From (Your Account Detail)</label>
+                    <input type="text" id="uAcc" class="input-elite w-full p-4 rounded-xl font-bold" placeholder="Account Name / Number Used" required>
+                </div>
+
+                <!-- Screenshot Upload -->
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Payment Screenshot</label>
+                    <label class="w-full h-24 border-2 border-dashed border-white/10 rounded-2xl flex flex-col items-center justify-center cursor-pointer hover:border-red-600 bg-white/5 transition-all relative overflow-hidden">
+                        <div id="upContent" class="flex items-center gap-3">
+                            <i class="fas fa-camera text-xl text-red-600"></i>
+                            <span class="text-[10px] font-bold text-gray-500 uppercase">Click to Select SS</span>
+                        </div>
+                        <img id="ssPreview" class="hidden absolute inset-0 w-full h-full object-contain p-2">
+                        <input type="file" id="ssInput" accept="image/*" class="hidden" required onchange="handlePreview(this)">
+                    </label>
+                </div>
+
+                <!-- Bottom Payment Numbers (Shifted Here) -->
+                <div class="pt-4 border-t border-white/5 space-y-3">
+                    <p class="text-[10px] font-black text-center text-gray-500 uppercase tracking-widest mb-2">Tap Number to Copy</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div onclick="copyText('03284318037')" class="payment-pill p-3 rounded-xl cursor-pointer flex items-center gap-3">
+                            <img src="https://i.ibb.co/cK7NXyPD/655ef94548d5077e9f0b194351e39cd8-icon.png" class="h-8">
+                            <div>
+                                <p class="text-[8px] font-bold text-gray-500 uppercase">EasyPaisa</p>
+                                <p class="text-sm font-special text-white tracking-widest">03284318037</p>
+                            </div>
+                            <i class="fas fa-copy ml-auto text-xs text-red-600"></i>
+                        </div>
+                        <div onclick="copyText('03284903801')" class="payment-pill p-3 rounded-xl cursor-pointer flex items-center gap-3">
+                            <img src="https://i.ibb.co/bjLj2QSX/JC-Eng-Black-1.png" class="h-8">
+                            <div>
+                                <p class="text-[8px] font-bold text-gray-500 uppercase">JazzCash</p>
+                                <p class="text-sm font-special text-white tracking-widest">03284903801</p>
+                            </div>
+                            <i class="fas fa-copy ml-auto text-xs text-red-600"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit w-full py-5 rounded-2xl font-special font-black text-2xl text-white italic uppercase tracking-tighter">
+                    Submit to WhatsApp <i class="fas fa-paper-plane ml-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const adminWA = "923284903801";
+
+        function copyText(val) {
+            const el = document.createElement('textarea');
+            el.value = val;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            
+            const toast = document.getElementById('toast');
+            toast.style.display = 'block';
+            setTimeout(() => toast.style.display = 'none', 2000);
+        }
+
+        function handlePreview(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('ssPreview');
+                    img.src = e.target.result;
+                    img.classList.remove('hidden');
+                    document.getElementById('upContent').classList.add('hidden');
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        document.getElementById('battleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const team = document.getElementById('tName').value.toUpperCase();
+            const wa = document.getElementById('lWA').value;
+            const p1 = document.getElementById('p1').value;
+            const p2 = document.getElementById('p2').value;
+            const p3 = document.getElementById('p3').value;
+            const p4 = document.getElementById('p4').value;
+            const acc = document.getElementById('uAcc').value;
+
+            const msg = `━━━━━━━━━━━━━━━%0A` +
+                        `⚔️ *WS BATTLE REGISTRATION* ⚔️%0A` +
+                        `━━━━━━━━━━━━━━━%0A` +
+                        `🛡️ *Team:* ${team}%0A` +
+                        `📱 *Leader:* ${wa}%0A%0A` +
+                        `🎮 *SQUAD ROSTER:*%0A` +
+                        `1. ${p1} (L)%0A` +
+                        `2. ${p2}%0A` +
+                        `3. ${p3}%0A` +
+                        `4. ${p4}%0A%0A` +
+                        `💳 *Paid From:* ${acc}%0A` +
+                        `✅ *Status:* SS Selected In-Form%0A` +
+                        `━━━━━━━━━━━━━━━%0A` +
+                        `_Please attach the screenshot now._`;
+
+            window.location.href = `https://wa.me/${adminWA}?text=${msg}`;
+        });
+    </script>
+</body>
+</html><!doctype html>
+<html>
+    <head> 
+        <meta charset="UTF-8"> 
+        <meta name="viewport" id="viewport" content="width=device-width, initial-scale=1"> 
+        <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+        <title>ESPORTS </title>
+    </head> 
+    <body> 
+        <h1>ESPORTS </h1>
+        <div>
+            
+        </div>  
+    </body>
+</html>
